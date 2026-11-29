@@ -1,0 +1,5 @@
+4HRS DevSecOps
+2HRS practical
+2hrs Task
+
+Tomorrow Practical of CI/CD and GCP
