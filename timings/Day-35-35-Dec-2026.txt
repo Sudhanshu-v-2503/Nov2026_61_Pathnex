@@ -1,0 +1,4 @@
+4Hrs Kubernetes Theory
+2Hrs Practical
+2Hrs revision
+1Hrs Task

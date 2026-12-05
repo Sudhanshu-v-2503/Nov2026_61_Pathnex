@@ -1,0 +1,5 @@
+4 Hrs Docker and Git
+2 Hrs Kubernetes
+2 Hrs Practical
+
+
