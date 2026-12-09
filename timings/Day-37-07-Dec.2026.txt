@@ -1,0 +1,5 @@
+4hrs Video of AWS and Helm
+2hrs Revision of HELM and Terraform
+2Hrs Practical 
+1Hrs scripting
+
