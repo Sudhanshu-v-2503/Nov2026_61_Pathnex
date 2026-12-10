@@ -1,0 +1,4 @@
+4Hrs CI-CD 
+2Hrs Practical
+2Hrs Revision
+1Hrs Ansible
