@@ -1,0 +1,5 @@
+2hrs Argo CD Video
+2Hrs Parctical
+2hrs revision of helm
+1hrs coding practice
+1hrs AWS 

@@ -1,0 +1,4 @@
+4Hrs Practical Ansible +argo CD
+2hRs Theory
+2Hrs Revision
+1hrs Task
