@@ -1,0 +1,4 @@
+Today i did theory more and also completed the CICD pipleine Deployment
+5Hrs Ansible and Argo Cd 
+2Hrs Practical
+1Hrs Task
