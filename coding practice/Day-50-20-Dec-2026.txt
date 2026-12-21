@@ -1,0 +1,83 @@
+# Day 20 — DEBUG DAY
+
+Fixed the intentionally broken files:
+
+## # Ansible - fixed
+
+- name: Install stuff
+  hosts: all
+  become: true
+
+  tasks: 
+   - name: install 
+     yum: 
+       name: httpd
+       state: present    
+
+## # Terraform — fixed
+
+resource "aws_instance" "Bad" {
+  ami           = "ami-0abcd1234abcd1234"
+  instance_type = "c6i.8xlarge"
+}
+
+
+## # Kubernetes — Broken
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: broken-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: broken
+  templete:
+    metadata:
+      labels:
+        app: broken
+    spec: 
+      containers: 
+        - name: app
+          image: nginx
+
+# Secrets & Credentials
+
+
+pipeline {
+    agent any
+    environment {
+        INSTITUTE_NAME = "Pathnex"
+    }
+    stages {
+       stage('Checkout') {
+           steps {
+              git url: 'https://github.com/Pathnex/sample-java-app.git'
+           }
+       }
+       stage('Use Secret') {
+           steps {
+              withCredentials([string(credentialsId: 'PATHNEX_API_KEY', variable: 'API_KEY')]) {
+                  sh 'echo "Using secret $API_KEY for $INSTITUTE_NAME"'
+              }
+           }
+       }
+    }
+}
+
+## # GitLab CI - Using CI/Cd Variables
+You will learn how to **use GitLab CI variables Securely**.
+
+stages:
+  - build
+
+variables: 
+   INSTITUTE_NAME: "Pathnex"
+   API_KEY: "PLACEHOLDER_SECRET"
+
+build:
+  stage: build
+  image: alpine:latest
+  script:
+    - echo "Using secret $API_KEY for $INSTITUTE_NAME"
