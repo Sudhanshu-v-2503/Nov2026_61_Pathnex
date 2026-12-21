@@ -1,0 +1,5 @@
+4 Hrs Kubernetes + Docker Theory
+2 Hrs Practical Monitering
+2 Hrs QA L2
+1 Hr  Revision
+1 Hr  coding
