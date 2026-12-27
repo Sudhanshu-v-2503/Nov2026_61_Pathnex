@@ -1,0 +1,134 @@
+# Day 21 — SPEED TYPING (LEVEL 2)
+
+
+## 1. Ansible:- Install nginx - Start + enable service
+___
+
+name: Install and Configure Nginx
+hosts: all
+become: true
+
+tasks:
+  - name: Install nginx
+    yum:
+      name: nginx
+      state: present
+
+  - name: Enable service
+    service:
+      name: nginx
+      state: started
+      enabled: yes
+
+## 2. Terraform:- Create EC2 (choose any Pathnex-approved type- Tag it with: Owner: PathnexStudent
+
+provider "aws" {
+  region = "ap-southeast-1"
+}
+
+resource "aws_instace" "pathnex" {
+  ami           = "ami-0abcd1234abcd1234"
+  instance_type = "c5.xlarge"
+
+  tags = {
+     owner = "PathnexStudent"
+  }
+}
+
+
+## 3. Kubernetes:- Deployment with 3 replicas - Image: nginx
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+        - name: nginx
+          image: nginx
+
+## 4. Shell:- Print date, uptime, disk usage
+
+#!/bin/bash
+
+echo "Current Date:"
+date
+
+echo "System Uptime:"
+uptime
+
+echo "Disk Usage"
+df -h
+
+# Multi-Environment Pipeline
+
+
+## # JEnkins Pipeline - Deploy to Multiple Environments
+You will learn how to **define to multiple environment deployment in one pipeline**.
+
+pipeline{ 
+  anegnt any
+  environment {
+      INSTITUTE_NAME = "Pathnex"
+  }
+  stages {
+      stage('Deploy to Dev') {
+         steps {
+             sh 'echo "Deploying $INSTITUTE_NAME to Dev environment"'
+         }
+      }
+      stage('Deploy to Staging') {
+          steps {
+              input message: "Approve Staging Deployment?"
+              sh 'echo "Deployment $INSTITUTE_NAME to Prod environment"'
+          }
+      }
+      stage('Deploy to Prod') {
+          steps {
+              input message: "Approve Prod Deployment?"
+              sh 'echo "Deploying $INSTITUTE_NAME to Prod environment"' 
+          }
+      }     
+   }
+}
+
+
+## # GitLab CI - Multi-Environment
+You will learn how to **define multiple environment deployment in GitLab CI**.
+
+stages:
+  - deploy
+
+variables:
+  INSTITUTE_NAME: "Pathnex" 
+
+deploy-dev:
+  stage: deploy
+  image: alpine:latest
+  script:
+    - echo "Deploying $INSTITUTE_NAME to Dev environment"
+  
+deploy-staging:
+  stage: deploy
+  image: alpine:latest
+  script:
+    - echo "Deploying $INSYITUTE_NAME to Staging environment"
+  when: manual
+
+deploy-prod:
+  stage: deploy
+  image: alpine:latest
+  script:
+    - echo "Deploying $INSTITUTE_NAME to Prod environment"
+  when: manual
+
+
