@@ -1,0 +1,96 @@
+# Day 28 — Debug Da doney
+
+Fix these intentionally broken files:
+
+## # Ansible — Broken
+
+---
+- name: Install nginx
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: install nginx
+      yum:
+        name: nginx
+        state: present
+ 
+
+## # Terraform — Broken
+
+provider "aws" {
+  region = "ap-southeast-2"
+}
+
+resource "aws_s3_bucket" "PathnexBucket" {
+  bucket = "pathnex-bucket"
+}
+
+resource "aws_s3_bucket_public_access_block" "PathnexBucket" {
+  bucket = aws_s3_bucket.BadBucket.id
+
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+
+## # Kubernetes —fixed
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: brokenpod
+spec:
+  containers:
+    - name: app
+      image: nginx
+
+# Rollback Strategies
+
+## # Jenkins Pipeline — Automatic Rollback
+You will learn how to **rollback automatically if deployment fails**.
+
+
+pipeline {
+    agent any
+    environment {
+        INSTITUTE_NAME = "Pathnex"
+        TEAM = "DevOps"
+        ENV = "prod"
+    }
+    stages {
+        stage('Deploy') {
+           steps {
+              try {
+                  sh 'echo "Deploying $INSTITUTE_NAME app in $ENV for $TEAM"'
+                  sh 'exit 1' // simulate failure
+              } catch (Exception e) {
+                  echo "Deployment failed. Rolling back $INSTITUTE_NAME app in $ENV"
+              } 
+           }
+        }
+    }
+}
+
+## # GitLab CI — Rollback Strategy
+You will learn how to **simulate rollback in GitLab CI with tags**.
+
+
+stages:
+  - deploy
+
+variables:
+  INSTITUTE_NAME: "Pathnex"
+  TEAM: "DevOps"
+  ENV: "prod"
+
+deploy:
+  stage: deploy
+  image: a;pine:latest
+  script:
+    - echo "Deploying $INSTITUTE_NAME app in $ENV for $TEAM"
+    - exit 1
+  after_script:
+    - echo "Deployment failed. Rolling back $INSTITUTE_NAME app in $ENV"
